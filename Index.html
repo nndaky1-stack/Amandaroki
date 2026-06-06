@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Untuk Dunia Ku ❤️</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+background:
+radial-gradient(circle at center,
+#1b1b4b 0%,
+#09091f 40%,
+#000000 100%);
+overflow:hidden;
+color:white;
+height:100vh;
+}
+
+section{
+position:absolute;
+inset:0;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+overflow:visible;
+opacity:0;
+pointer-events:none;
+transition:1.2s;
+}
+
+section.active{
+opacity:1;
+pointer-events:auto;
+}
+
+canvas{
+position:fixed;
+inset:0;
+z-index:-1;
+}
+
+h1{
+font-size:clamp(2.5rem,8vw,5rem);
+text-align:center;
+text-shadow:0 0 30px white;
+}
+
+h2{
+font-size:clamp(1.5rem,5vw,3rem);
+margin-bottom:20px;
+text-align:center;
+}
+
+p{
+max-width:800px;
+padding:20px;
+line-height:1.8;
+text-align:center;
+font-size:1.1rem;
+}
+
+button{
+padding:15px 35px;
+border:none;
+border-radius:50px;
+cursor:pointer;
+font-size:1rem;
+margin-top:30px;
+background:white;
+color:black;
+font-weight:bold;
+transition:.3s;
+}
+
+button:hover{
+transform:scale(1.1);
+}
+
+.typing{
+max-width:800px;
+padding:20px;
+font-size:1.2rem;
+line-height:1.8;
+text-align:center;
+white-space:pre-wrap;
+}
+
+.countdown{
+display:flex;
+gap:20px;
+flex-wrap:wrap;
+justify-content:center;
+}
+
+.box{
+width:120px;
+height:120px;
+border:1px solid rgba(255,255,255,.3);
+border-radius:20px;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+backdrop-filter:blur(10px);
+}
+
+.box span:first-child{
+font-size:2rem;
+font-weight:bold;
+}
+
+.galaxy{
+position:relative;
+width:100vw;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+perspective:1200px;
+}
+.galaxy::before{
+content:"";
+position:absolute;
+width:900px;
+height:900px;
+border-radius:50%;
+background:
+radial-gradient(
+circle,
+rgba(120,100,255,.25),
+transparent 70%
+);
+filter:blur(80px);
+animation:pulse 8s infinite ease-in-out;
+}
+
+@keyframes pulse{
+0%,100%{
+transform:scale(1);
+}
+50%{
+transform:scale(1.15);
+}
+}
+
+.moon{
+
+position:absolute;
+width:150px;
+height:150px;
+border-radius:50%;
+animation:moonFloat 6s ease-in-out infinite;
+background:
+radial-gradient(
+circle at 30% 25%,
+#ffffff 0%,
+#ececec 25%,
+#d6d6d6 45%,
+#a8a8a8 75%,
+#808080 100%
+);
+
+box-shadow:
+0 0 50px rgba(255,255,255,.9),
+0 0 120px rgba(255,255,255,.6),
+0 0 220px rgba(255,255,255,.3);
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+overflow:hidden;
+
+z-index:10;
+
+border:2px solid rgba(255,255,255,.3);
+
+filter:drop-shadow(0 0 80px white);
+
+}
+.moon::before{
+
+content:"";
+
+position:absolute;
+
+inset:0;
+
+border-radius:50%;
+
+background:
+linear-gradient(
+120deg,
+rgba(255,255,255,.35),
+transparent 45%
+);
+
+}
+.crater{
+
+position:absolute;
+
+border-radius:50%;
+
+background:
+radial-gradient(
+circle at 30% 30%,
+rgba(255,255,255,.15),
+rgba(120,120,120,.4)
+);
+
+box-shadow:
+inset -4px -4px 8px rgba(0,0,0,.25);
+
+}
+
+.moonText{
+color:#000;
+font-weight:700;
+text-align:center;
+}
+
+.orbit{
+position:absolute;
+border-radius:50%;
+transform-style:preserve-3d;
+overflow:visible;
+z-index:20;
+border:1px solid rgba(255,255,255,.15);
+}
+
+.orbit1{
+width:420px;
+height:420px;
+animation:orbit1 20s linear infinite;
+transform:rotateX(75deg);
+}
+
+.orbit2{
+width:620px;
+height:620px;
+animation:orbit2 35s linear infinite reverse;
+transform:
+rotateX(75deg)
+rotateZ(30deg);
+}
+
+.orbit3{
+width:820px;
+height:820px;
+animation:orbit3 50s linear infinite;
+transform:
+rotateX(75deg)
+rotateZ(-30deg);
+}
+
+@keyframes rotate{
+from{transform:rotate(0deg);}
+to{transform:rotate(360deg);}
+}
+@keyframes orbit1{
+from{
+transform:rotate(0deg);
+}
+to{
+transform:rotate(360deg);
+}
+}
+
+@keyframes orbit2{
+from{
+transform:rotate(0deg);
+}
+to{
+transform:rotate(360deg);
+}
+}
+
+@keyframes orbit3{
+from{
+transform:rotate(0deg);
+}
+to{
+transform:rotate(360deg);
+}
+}
+
+.photo{
+position:absolute;
+width:90px;
+height:90px;
+border-radius:50%;
+overflow:hidden;
+border:2px solid white;
+z-index:30;
+
+box-shadow:
+0 0 15px white,
+0 0 35px rgba(255,255,255,.5);
+
+cursor:pointer;
+}
+
+.photo img{
+
+width:100%;
+height:100%;
+
+object-fit:cover;
+
+border-radius:50%;
+
+/* tetap menghadap depan */
+
+}
+.photo{
+    background:#222;
+}
+.modal{
+position:fixed;
+inset:0;
+background:rgba(0,0,0,.9);
+display:none;
+justify-content:center;
+align-items:center;
+z-index:999;
+}
+
+.modal.active{
+display:flex;
+}
+
+.modal img{
+max-width:90%;
+max-height:90%;
+border-radius:20px;
+box-shadow:0 0 40px white;
+}
+
+.endText{
+font-size:clamp(2rem,6vw,4rem);
+text-align:center;
+padding:20px;
+
+opacity:0;
+transform:translateY(50px);
+transition:2s;
+}
+section.active .endText{
+opacity:1;
+transform:translateY(0);
+}
+
+.star{
+width:100px;
+height:100px;
+font-size:12px;
+}
+
+.photo{
+width:60px;
+height:60px;
+}
+
+.box{
+width:90px;
+height:90px;
+}
+}
+@keyframes moonFloat{
+0%,100%{
+transform:translateY(0);
+}
+50%{
+transform:translateY(-15px);
+}
+}
+
+.heartGlow{
+font-size:80px;
+animation:heartBeat 1.5s infinite;
+filter:drop-shadow(0 0 25px #ff4d88);
+}
+
+@keyframes heartBeat{
+0%,100%{
+transform:scale(1);
+}
+50%{
+transform:scale(1.2);
+}
+}
+</style>
+</head>
+<body>
+
+<canvas id="stars"></canvas>
+
+<audio id="bgm" loop>
+<source src="starla.mp3" type="audio/mpeg">
+</audio>
+
+<section id="scene1" class="active">
+
+<h1>Untuk Dunia Ku ❤️</h1>
+
+<p>
+Sebuah cerita kecil yang ingin aku tunjukkan untuk Amanda
+</p>
+
+<button onclick="nextScene(2)">
+Mulai
+</button>
+
+</section>
+
+<section id="scene2">
+
+<h2>Untuk Amanda ❤️</h2>
+
+<div id="typing" class="typing"></div>
+
+<button onclick="nextScene(3)">
+Lanjut
+</button>
+
+</section>
+
+<section id="scene3">
+
+<h2>Waktu Kita Bersama</h2>
+
+<div class="countdown">
+
+<div class="box">
+<span id="days">0</span>
+<span>Hari</span>
+</div>
+
+<div class="box">
+<span id="hours">0</span>
+<span>Jam</span>
+</div>
+
+<div class="box">
+<span id="minutes">0</span>
+<span>Menit</span>
+</div>
+
+<div class="box">
+<span id="seconds">0</span>
+<span>Detik</span>
+</div>
+
+</div>
+
+<button onclick="nextScene(4)">
+Lihat Kenangan
+</button>
+
+</section>
+
+<section id="scene4">
+
+<div class="galaxy">
+
+<div class="moon">
+
+<div class="crater"
+style="
+width:35px;
+height:35px;
+top:40px;
+left:45px;
+"></div>
+
+<div class="crater"
+style="
+width:25px;
+height:25px;
+top:90px;
+left:120px;
+"></div>
+
+<div class="crater"
+style="
+width:50px;
+height:50px;
+bottom:40px;
+left:60px;
+"></div>
+
+<div class="moonText">
+Ananda
+<br>
+❤️
+<br>
+Amanda
+</div>
+
+</div>
+
+<div class="orbit orbit1" id="orbit1"></div>
+<div class="orbit orbit2" id="orbit2"></div>
+<div class="orbit orbit3" id="orbit3"></div>
+
+</div>
+
+<button
+style="
+position:absolute;
+bottom:40px;"
+onclick="nextScene(5)">
+Akhir Cerita
+</button>
+
+</section>
+
+<section id="scene5">
+
+<div class="endText">
+
+Amanda ❤️
+
+<br><br>
+
+Terima kasih telah hadir
+dalam hidupku.
+
+<br><br>
+
+Untuk semua tawa,
+cerita,
+dan kenangan yang kita buat bersama.
+
+<br><br>
+
+Semoga semesta selalu
+menjaga kita.
+
+<br><br>
+
+01 Maret 2026
+
+<br><br>
+
+∞
+
+<br><br>
+
+Forever Starts Here
+
+</div>
+
+<div class="heartGlow">
+❤️
+</div>
+
+</section>
+
+<div class="modal" id="modal">
+<img id="modalImg">
+</div>
+
+<script>
+
+const letter = `
+Untuk Amanda,
+
+Terima kasih sudah hadir dalam hidupku.
+
+Mungkin perjalanan kita belum terlalu panjang,
+tetapi setiap hari bersamamu selalu menjadi kenangan yang berharga.
+
+Ada banyak hal yang tidak bisa aku ungkapkan dengan kata-kata.
+
+Namun satu hal yang selalu aku yakini.
+
+Aku sangat bersyukur dipertemukan denganmu.
+
+Terima kasih untuk setiap tawa,
+setiap perhatian,
+dan setiap momen yang kita lewati bersama.
+
+Bagiku,
+kamu bukan hanya seseorang yang aku sayangi.
+
+Kamu adalah rumah yang selalu ingin aku tuju.
+
+Dengan cinta,
+
+Ananda ❤️
+`;
+
+let i=0;
+
+function typeWriter(){
+
+if(i<letter.length){
+
+document.getElementById("typing").innerHTML +=
+letter.charAt(i);
+
+i++;
+
+setTimeout(typeWriter,40);
+
+}
+
+}
+
+function nextScene(num){
+
+document
+.querySelectorAll("section")
+.forEach(sec=>sec.classList.remove("active"));
+
+document
+.getElementById("scene"+num)
+.classList.add("active");
+if(num===5){
+
+for(let i=0;i<40;i++){
+
+setTimeout(()=>{
+
+const star=document.createElement("div");
+
+star.innerHTML="✨";
+
+star.style.position="fixed";
+star.style.left=Math.random()*100+"vw";
+star.style.top="-50px";
+star.style.fontSize="25px";
+star.style.zIndex="999";
+
+document.body.appendChild(star);
+
+star.animate(
+[
+{transform:"translateY(0)"},
+{transform:"translateY(120vh)"}
+],
+{
+duration:5000
+}
+);
+
+setTimeout(()=>{
+star.remove();
+},5000);
+
+},i*150);
+
+}
+
+}
+
+if(num===2){
+
+document
+.getElementById("bgm")
+.play();
+
+if(i===0) typeWriter();
+
+}
+
+}/* ==========================================
+   COUNTDOWN HUBUNGAN
+========================================== */
+
+const startDate = new Date("2026-03-01T00:00:00");
+
+function updateCountdown(){
+
+    const now = new Date();
+
+    const diff = now - startDate;
+
+    const days = Math.floor(
+        diff / (1000*60*60*24)
+    );
+
+    const hours = Math.floor(
+        (diff % (1000*60*60*24))
+        /(1000*60*60)
+    );
+
+    const minutes = Math.floor(
+        (diff % (1000*60*60))
+        /(1000*60)
+    );
+
+    const seconds = Math.floor(
+        (diff % (1000*60))
+        /1000
+    );
+
+    document.getElementById("days").innerText = days;
+    document.getElementById("hours").innerText = hours;
+    document.getElementById("minutes").innerText = minutes;
+    document.getElementById("seconds").innerText = seconds;
+}
+
+setInterval(updateCountdown,1000);
+updateCountdown();
+
+/* ==========================================
+   FOTO ORBIT
+========================================== */
+
+const images = [
+"https://i.supaimg.com/c132fc66-6a7c-4b12-a520-8482b18d46fd/bfd5870b-63d0-4b7f-8852-bbd93b52b90a.jpg",
+"https://i.supaimg.com/c132fc66-6a7c-4b12-a520-8482b18d46fd/80d3027d-db11-4d89-af4c-12a77c45d2ca.jpg",
+"https://i.supaimg.com/c132fc66-6a7c-4b12-a520-8482b18d46fd/db11870b-b8e0-4fae-b490-02c69ab29653.jpg",
+"https://i.supaimg.com/c132fc66-6a7c-4b12-a520-8482b18d46fd/63673bdd-9ca9-49c0-b58f-a2a968cb9899.jpg",
+"https://i.supaimg.com/c132fc66-6a7c-4b12-a520-8482b18d46fd/becd5071-1f6d-4af6-b874-ad6202d4d0a8.jpg",
+"https://i.supaimg.com/c132fc66-6a7c-4b12-a520-8482b18d46fd/06634ffc-eeaa-42ac-99c0-5ce3c60e6eba.jpg",
+"https://i.supaimg.com/c132fc66-6a7c-4b12-a520-8482b18d46fd/bd77951d-196a-4e41-8f0f-5c7198878a9c.jpg",
+"https://i.supaimg.com/c132fc66-6a7c-4b12-a520-8482b18d46fd/1e165fbc-10d7-49e1-a344-5c36d4254e18.jpg",
+"https://i.supaimg.com/c132fc66-6a7c-4b12-a520-8482b18d46fd/abcac70b-cdb8-483d-9fe3-a05373fc8114.jpg",
+"https://i.supaimg.com/c132fc66-6a7c-4b12-a520-8482b18d46fd/bfd5870b-63d0-4b7f-8852-bbd93b52b90a.jpg",
+"https://i.supaimg.com/c132fc66-6a7c-4b12-a520-8482b18d46fd/80d3027d-db11-4d89-af4c-12a77c45d2ca.jpg",
+"https://i.supaimg.com/c132fc66-6a7c-4b12-a520-8482b18d46fd/be1e2e94-0754-4177-bf67-259de2ad9e7d.jpg",
+"https://i.supaimg.com/c132fc66-6a7c-4b12-a520-8482b18d46fd/63e4ce1a-5a20-4fab-b811-066c31160eea.jpg",
+"https://i.supaimg.com/c132fc66-6a7c-4b12-a520-8482b18d46fd/8fe44200-6258-4b2b-bee7-cfe8371e83e4.jpg",
+"https://i.supaimg.com/c132fc66-6a7c-4b12-a520-8482b18d46fd/a45511aa-f814-4deb-a5c6-938ae9454587.jpg",
+"https://i.supaimg.com/c132fc66-6a7c-4b12-a520-8482b18d46fd/2cb76127-9dc3-4dd5-8f7a-1cbb18716a9e.jpg",
+"https://i.supaimg.com/c132fc66-6a7c-4b12-a520-8482b18d46fd/14329866-9331-4a91-9763-34746fe7a5ee.jpg",
+"https://i.supaimg.com/c132fc66-6a7c-4b12-a520-8482b18d46fd/3b99b69a-7dd7-4abc-8fd6-0adc21d5d4e5.jpg",
+"https://i.supaimg.com/c132fc66-6a7c-4b12-a520-8482b18d46fd/74da3bd0-b1ea-45ac-a19a-7aebbc54cd51.jpg",
+"https://i.supaimg.com/c132fc66-6a7c-4b12-a520-8482b18d46fd/42ac93e9-9014-464b-8721-57f83b428b71.jpg"
+];
+
+function createOrbitPhotos(
+orbitId,
+start,
+end
+){
+
+const orbit =
+document.getElementById(orbitId);
+console.log(
+orbitId,
+orbit.offsetWidth,
+orbit.offsetHeight
+);
+
+const total = end-start;
+
+for(let i=start;i<end;i++){
+
+    const angle =
+    ((i-start)/total)*360;
+
+    const photo =
+    document.createElement("div");
+
+    photo.className="photo";
+
+    const img =
+    document.createElement("img");
+
+    img.src = images[i];
+    photo.appendChild(img);
+
+const radius = orbit.clientWidth / 2 - 40;
+
+const x =
+orbit.clientWidth / 2 +
+Math.cos(angle * Math.PI / 180) * radius;
+
+const y =
+orbit.clientHeight / 2 +
+Math.sin(angle * Math.PI / 180) * radius;
+
+photo.style.left = x + "px";
+photo.style.top = y + "px";
+
+    photo.style.transform =
+    "translate(-50%,-50%)";
+
+    orbit.appendChild(photo);
+
+    photo.addEventListener(
+    "click",
+    ()=>{
+
+        document
+        .getElementById("modalImg")
+        .src = img.src;
+
+        document
+        .getElementById("modal")
+        .classList.add("active");
+
+    });
+
+}
+
+}
+
+window.addEventListener(
+"load",
+()=>{
+
+createOrbitPhotos(
+"orbit1",
+0,
+6
+);
+
+createOrbitPhotos(
+"orbit2",
+6,
+13
+);
+
+createOrbitPhotos(
+"orbit3",
+13,
+20
+);
+
+}
+);
+
+/* ==========================================
+   MODAL
+========================================== */
+
+document
+.getElementById("modal")
+.addEventListener(
+"click",
+()=>{
+
+document
+.getElementById("modal")
+.classList.remove("active");
+
+}
+);
+
+/* ==========================================
+   GALAXY STARS
+========================================== */
+
+const canvas =
+document.getElementById("stars");
+
+const ctx =
+canvas.getContext("2d");
+
+canvas.width =
+window.innerWidth;
+
+canvas.height =
+window.innerHeight;
+
+const stars = [];
+
+for(let i=0;i<300;i++){
+
+stars.push({
+
+x:Math.random()*canvas.width,
+
+y:Math.random()*canvas.height,
+
+r:Math.random()*2,
+
+s:Math.random()*0.5
+
+});
+
+}
+
+function animateStars(){
+
+ctx.clearRect(
+0,
+0,
+canvas.width,
+canvas.height
+);
+
+for(const star of stars){
+
+ctx.beginPath();
+
+ctx.arc(
+star.x,
+star.y,
+star.r,
+0,
+Math.PI*2
+);
+
+ctx.fillStyle="white";
+ctx.fill();
+
+star.y += star.s;
+
+if(star.y > canvas.height){
+
+star.y = 0;
+star.x =
+Math.random()
+*canvas.width;
+
+}
+
+}
+
+requestAnimationFrame(
+animateStars
+);
+
+}
+
+animateStars();
+
+/* ==========================================
+   RESIZE
+========================================== */
+
+window.addEventListener(
+"resize",
+()=>{
+
+canvas.width =
+window.innerWidth;
+
+canvas.height =
+window.innerHeight;
+
+}
+);
+
+/* ==========================================
+   PARALLAX GALAXY
+========================================== */
+
+const galaxy =
+document.querySelector(".galaxy");
+
+document.addEventListener(
+"mousemove",
+(e)=>{
+
+const x =
+(e.clientX /
+window.innerWidth - .5)
+* 20;
+
+const y =
+(e.clientY /
+window.innerHeight - .5)
+* 20;
+
+if(galaxy){
+
+galaxy.style.transform =
+`rotateY(${x}deg)
+ rotateX(${-y}deg)`;
+
+}
+
+}
+);
+setInterval(()=>{
+
+const star =
+document.createElement("div");
+
+star.style.position="fixed";
+star.style.top="-20px";
+star.style.left=
+Math.random()*window.innerWidth+"px";
+
+star.style.width="2px";
+star.style.height="100px";
+
+star.style.background=
+"linear-gradient(white,transparent)";
+
+star.style.transform=
+"rotate(45deg)";
+
+star.style.zIndex="999";
+
+document.body.appendChild(star);
+
+star.animate([
+{
+transform:
+"translate(0,0) rotate(45deg)"
+},
+{
+transform:
+"translate(-500px,500px) rotate(45deg)"
+}
+],{
+duration:2000
+});
+
+setTimeout(()=>{
+star.remove();
+},2000);
+
+},4000);
+</script>
+
+</body>
+</html>
